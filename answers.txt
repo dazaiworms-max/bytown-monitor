@@ -1,0 +1,2 @@
+Q1: In this lab, I intentionally stopped the container so I wanted Nagios to fail immediately without waiting through retries, whereas in production a single transient hiccup or packet drop would cause false-alarm pages if there are no retries.
+Q2: The single broken thing was the target web server container being stopped, which caused both dependent HTTP checks to fail at once—showing that without proper service dependencies, one root outage triggers redundant alert noise.
